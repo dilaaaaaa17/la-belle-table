@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Pesanan{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">LA BELLE TABLE</span>
+      <h1>Edit Pesanan</h1>
+      <p>Perbarui informasi pesanan makanan.</p>
+    </div>
+
+    <div class="form-card">
+      <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label>Nama Pelanggan</label>
+        <input type="text" name="customer_name"
+               value="{{ order['customer_name'] }}" required>
+
+        <label>Pilih Menu</label>
+        <select name="menu_id" required>
+          {% for menu in menus %}
+          <option value="{{ menu['id'] }}"
+            {% if menu['id'] == order['menu_id'] %}selected{% endif %}>
+            {{ menu['name'] }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>Jumlah Pesanan</label>
+        <input type="number" name="quantity"
+               min="1" max="50"
+               value="{{ order['quantity'] }}" required>
+
+        <label>Catatan</label>
+        <textarea name="notes" rows="4">{{ order['notes'] or '' }}</textarea>
+
+        <div class="order-actions">
+          <button type="submit" class="btn">Simpan Perubahan</button>
+          <a href="{{ url_for('orders') }}" class="btn btn-outline">Batal</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

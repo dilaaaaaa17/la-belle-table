@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Menu{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow dark">ADMINISTRATION</p>
+        <h1>Edit Menu</h1>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label>Nama menu</label>
+            <input name="name" value="{{ item.name }}" required>
+
+            <label>Kategori</label>
+            <select name="category">
+                {% for c in ['Starter','Main Course','Dessert'] %}
+                <option {% if item.category==c %}selected{% endif %}>
+                    {{ c }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Deskripsi</label>
+            <textarea name="description" required>{{ item.description }}</textarea>
+
+            <label>Harga</label>
+            <input type="number" name="price" value="{{ item.price }}" min="0" required>
+
+            <button class="btn full">Save Changes →</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

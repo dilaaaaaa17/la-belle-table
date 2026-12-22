@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | La Belle Table{% endblock %}
+
+{% block content %}
+
+<section class="maison-dashboard">
+
+    <!-- HERO SECTION -->
+    <section class="maison-hero">
+        <div class="maison-hero-image"></div>
+
+        <div class="maison-hero-content">
+            <span class="maison-eyebrow">
+                LA BELLE TABLE &nbsp; / &nbsp; PRIVATE MANAGEMENT
+            </span>
+
+            <div class="maison-hero-line"></div>
+
+            <h1>
+                The art of<br>
+                <em>A little taste of France..</em>
+            </h1>
+
+            <p class="maison-welcome">
+                Bienvenue, {{ session.get('username') }}.
+            </p>
+
+            <p class="maison-description">
+                A place where every detail matters, every guest is valued,
+                and every dining experience becomes a memory.
+            </p>
+
+            <a href="{{ url_for('manage_menus') }}" class="maison-button">
+                MANAGE THE MENU <span>↗</span>
+            </a>
+        </div>
+
+        <div class="maison-hero-side">
+            <span>FRENCH DINING HOUSE</span>
+            <span class="maison-side-number">01 — 03</span>
+        </div>
+
+        <div class="maison-hero-caption">
+            AN EXPERIENCE BEYOND DINING
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="maison-intro">
+        <div class="maison-intro-left">
+            <span class="maison-section-number">01 / THE HOUSE</span>
+            <h2>
+                A little elegance<br>
+                in every <em>detail.</em>
+            </h2>
+        </div>
+
+        <div class="maison-intro-right">
+            <span class="maison-gold-mark">✳</span>
+            <p>
+                Welcome to your restaurant management space.
+                Keep an eye on the daily operations and maintain
+                the quality of every experience at La Belle Table.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="maison-overview">
+
+        <div class="maison-section-heading">
+            <div>
+                <span class="maison-section-number">02 / AT A GLANCE</span>
+                <h2>Restaurant <em>Overview</em></h2>
+            </div>
+
+            <span class="maison-heading-note">
+                YOUR HOUSE, YOUR STANDARD.
+            </span>
+        </div>
+
+        <div class="maison-stats-grid">
+
+            <div class="maison-stat">
+                <div class="maison-stat-top">
+                    <span>01</span>
+                    <span>THE COLLECTION</span>
+                </div>
+
+                <strong>{{ stats.menus }}</strong>
+
+                <h3>Menu Collection</h3>
+                <p>Curated dishes and beverages.</p>
+
+                <a href="{{ url_for('manage_menus') }}">
+                    VIEW COLLECTION ↗
+                </a>
+            </div>
+
+
+            <div class="maison-stat maison-stat-featured">
+                <div class="maison-stat-top">
+                    <span>02</span>
+                    <span>THE EXPERIENCE</span>
+                </div>
+
+                <strong>{{ stats.orders }}</strong>
+
+                <h3>Dining Orders</h3>
+                <p>Orders from your valued guests.</p>
+
+                <a href="{{ url_for('orders') }}">
+                    VIEW ORDERS ↗
+                </a>
+            </div>
+
+
+            <div class="maison-stat">
+                <div class="maison-stat-top">
+                    <span>03</span>
+                    <span>THE GUESTS</span>
+                </div>
+
+                <strong>{{ stats.reservations }}</strong>
+
+                <h3>Reservations</h3>
+                <p>Guests planning their visit.</p>
+
+                <a href="{{ url_for('reservation') }}">
+                    VIEW RESERVATIONS ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- EDITORIAL BANNER -->
+    <section class="maison-editorial">
+        <div class="maison-editorial-number">LBT / 2026</div>
+
+        <div class="maison-editorial-content">
+            <span>THE PHILOSOPHY OF LA BELLE TABLE</span>
+            <h2>Good food. Beautiful moments.</h2>
+            <p>
+                The finest experiences are created through
+                thoughtful details and genuine A little taste of France.
+            </p>
+        </div>
+
+        <div class="maison-editorial-symbol">✳</div>
+    </section>
+
+
+    <!-- RECENT ACTIVITY -->
+    <section class="maison-activity">
+
+        <div class="maison-section-heading">
+            <div>
+                <span class="maison-section-number">03 / DAILY OPERATIONS</span>
+                <h2>Inside the <em>Restaurant</em></h2>
+            </div>
+
+            <span class="maison-heading-note">
+                THE LATEST UPDATES
+            </span>
+        </div>
+
+
+        <div class="maison-activity-grid">
+
+            <!-- ORDERS -->
+            <div class="maison-record">
+
+                <div class="maison-record-heading">
+                    <div>
+                        <span class="maison-record-index">01 — SERVICE</span>
+                        <h3>Recent Orders</h3>
+                    </div>
+
+                    <span class="maison-record-symbol">✦</span>
+                </div>
+
+                <div class="maison-table-wrap">
+                    <table class="maison-table">
+                        <thead>
+                            <tr>
+                                <th>GUEST</th>
+                                <th>SELECTION</th>
+                                <th>QTY</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for x in orders %}
+                            <tr>
+                                <td>{{ x.customer_name }}</td>
+                                <td>{{ x.menu_name }}</td>
+                                <td>{{ x.quantity }}</td>
+                                <td>
+                                    <span class="maison-status">
+                                        {{ x.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="maison-empty">
+                                    No orders available yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="{{ url_for('orders') }}" class="maison-record-link">
+                    ALL ORDERS <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <!-- RESERVATIONS -->
+            <div class="maison-record">
+
+                <div class="maison-record-heading">
+                    <div>
+                        <span class="maison-record-index">02 — GUEST EXPERIENCE</span>
+                        <h3>Recent Reservations</h3>
+                    </div>
+
+                    <span class="maison-record-symbol">◇</span>
+                </div>
+
+                <div class="maison-table-wrap">
+                    <table class="maison-table">
+                        <thead>
+                            <tr>
+                                <th>GUEST</th>
+                                <th>DATE</th>
+                                <th>PARTY SIZE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for x in reservations %}
+                            <tr>
+                                <td>{{ x.customer_name }}</td>
+                                <td>{{ x.reservation_date }}</td>
+                                <td>{{ x.guests }} Guests</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="maison-empty">
+                                    No reservations available yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+               <a href="{{ url_for('reservation') }}" class="maison-record-link">
+                    ALL RESERVATIONS <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL QUOTE -->
+    <footer class="maison-footer">
+        <span class="maison-footer-star">✳</span>
+
+        <p>
+            “The art of dining is the art of creating memories.”
+        </p>
+
+        <span class="maison-footer-caption">
+            LA BELLE TABLE — FRENCH RESTAURANT & BAR
+        </span>
+
+        <div class="maison-footer-line"></div>
+        <span class="maison-footer-bottom">
+            A little taste of France.
+        </span>
+    </footer>
+
+</section>
+
+{% endblock %}

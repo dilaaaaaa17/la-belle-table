@@ -1,0 +1,82 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}La Belle Table{% endblock %} | French Restaurant & Bar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <a class="brand" href="{{ url_for('index') }}">
+    LA BELLE TABLE
+    <span>FRENCH RESTAURANT & BAR</span>
+  </a>
+
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('index') }}#story">About</a>
+    <a href="{{ url_for('menu') }}">Menu</a>
+    <a href="{{ url_for('orders') }}">My Orders</a>
+    <a href="{{ url_for('reservation') }}">Reservations</a>
+
+    {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+    {% endif %}
+  </nav>
+
+  <div class="nav-action">
+    {% if session.get('user_id') %}
+      <span class="welcome">{{ session.get('username') }}</span>
+
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-small btn-outline">Logout</button>
+      </form>
+
+    {% else %}
+      <a class="btn btn-small" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+
+  <a class="brand" href="{{ url_for('index') }}">
+    LA BELLE TABLE
+    <span>FRENCH RESTAURANT & BAR</span>
+  </a>
+
+  <p>© 2026 La Belle Table. Crafted with passion.</p>
+  <p>French cuisine · Fine dining · Memorable moments</p>
+
+</footer>
+
+</body>
+</html>

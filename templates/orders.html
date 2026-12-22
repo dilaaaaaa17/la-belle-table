@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Orders | La Belle Table{% endblock %}
+
+{% block content %}
+<section class="orders-page">
+
+    <div class="orders-hero">
+        <div class="orders-hero-content">
+            <span>LA BELLE TABLE · EST. 2026</span>
+            <h1>The Order Ledger</h1>
+            <p>A record of every dining experience.</p>
+        </div>
+    </div>
+
+    <div class="orders-container">
+
+        <div class="orders-heading">
+            <div>
+                <span class="orders-overline">RESTAURANT MANAGEMENT</span>
+                <h2>Order Records</h2>
+            </div>
+            <p>{{ orders|length }} total orders</p>
+        </div>
+
+        {% if orders %}
+        <div class="orders-table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Customer</th>
+                        <th>Dish</th>
+                        <th>Qty.</th>
+                        <th>Notes</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in orders %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="customer-cell">
+                            {{ item['customer_name'] }}
+                        </td>
+                        <td>{{ item['menu_name'] }}</td>
+                        <td>{{ item['quantity'] }}</td>
+                        <td>{{ item['notes'] or '—' }}</td>
+                        <td>{{ item['created_at'] }}</td>
+                        <td>
+                            <span class="order-status">
+                                {{ item['status'] }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="order-actions">
+                                <a href="{{ url_for('edit_order', order_id=item['id']) }}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_order', order_id=item['id']) }}"
+                                      onsubmit="return confirm('Yakin ingin menghapus pesanan ini?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="orders-empty">
+            <span>YOUR ORDER REGISTER</span>
+            <h3>No orders recorded yet.</h3>
+            <p>New customer orders will appear here.</p>
+            <a href="{{ url_for('menu') }}">Explore Our Menu</a>
+        </div>
+        {% endif %}
+
+        <div class="orders-bottom">
+            <a href="{{ url_for('menu') }}">← Back to Menu</a>
+            <span>LA BELLE TABLE · BON APPÉTIT</span>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

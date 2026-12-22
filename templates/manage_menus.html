@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Manage Menu | La Belle Table{% endblock %}
+
+{% block content %}
+<section class="admin-page luxury-admin">
+
+    <div class="admin-heading">
+        <div>
+            <p class="eyebrow dark">LA BELLE TABLE · ADMINISTRATION</p>
+            <h1>Menu Collection</h1>
+            <p class="admin-subtitle">
+                Curate your culinary selection and manage every detail of your menu.
+            </p>
+        </div>
+
+        <div class="menu-count">
+            <span>TOTAL COLLECTION</span>
+            <strong>{{ menus|length }}</strong>
+            <small>Available menus</small>
+        </div>
+    </div>
+
+    <div class="admin-menu-layout">
+
+        <div class="luxury-form-card">
+            <div class="card-heading">
+                <span class="gold-number">01 / CREATE</span>
+                <h2>Add New Menu</h2>
+                <p>Introduce a new signature dish to your collection.</p>
+            </div>
+
+            <form method="post" class="luxury-menu-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <div class="field-group">
+                    <label>Menu Name</label>
+                    <input name="name" placeholder="e.g. Tiramisu" required>
+                </div>
+
+                <div class="field-group">
+                    <label>Category</label>
+                    <select name="category">
+                        <option>Starter</option>
+                        <option>Main Course</option>
+                        <option>Dessert</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label>Price (IDR)</label>
+                    <input type="number" name="price" min="0"
+                           placeholder="45000" required>
+                </div>
+
+                <div class="field-group">
+                    <label>Description</label>
+                    <textarea name="description"
+                              placeholder="Describe the ingredients and character of this dish..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="luxury-submit">
+                    ADD TO COLLECTION <span>→</span>
+                </button>
+            </form>
+
+            <div class="form-note">
+                <span>✦</span>
+                Every dish deserves a place in our collection.
+            </div>
+        </div>
+
+        <div class="luxury-list-card">
+            <div class="list-heading">
+                <div>
+                    <span class="gold-number">02 / COLLECTION</span>
+                    <h2>Our Menu</h2>
+                </div>
+                <span class="collection-label">{{ menus|length }} ITEMS</span>
+            </div>
+
+            {% if menus %}
+            <div class="luxury-menu-list">
+                {% for x in menus %}
+                <div class="luxury-menu-item">
+
+                    <img src="{{ x.image_url }}"
+                         alt="{{ x.name }}"
+                         class="luxury-menu-image">
+
+                    <div class="luxury-menu-info">
+                        <span class="menu-category">{{ x.category }}</span>
+                        <h3>{{ x.name }}</h3>
+                        <p>{{ x.description }}</p>
+                        <strong>Rp {{ "{:,.0f}".format(x.price).replace(",", ".") }}</strong>
+                    </div>
+
+                    <div class="menu-actions">
+                        <a href="{{ url_for('edit_menu', menu_id=x.id) }}"
+                           class="edit-menu-link">EDIT</a>
+
+                        <form method="post"
+                              action="{{ url_for('delete_menu', menu_id=x.id) }}"
+                              onsubmit="return confirm('Hapus menu ini?')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" class="delete-menu-link">DELETE</button>
+                        </form>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-menu">
+                <span>✦</span>
+                <h3>No menu available yet</h3>
+                <p>Add your first dish to begin your collection.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}
